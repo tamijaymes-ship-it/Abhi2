@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABHI STORE | Premium Fashion & Streetwear</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="logo" onclick="scrollToTop()">ABHI STORE</div>
+        
+        <nav class="nav-menu">
+            <div class="nav-item">
+                <a href="#" class="nav-link">HOME <i class="fas fa-chevron-down"></i></a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">SHOP <i class="fas fa-chevron-down"></i></a>
+                <div class="mega-menu">
+                    <div class="mega-grid">
+                        <div class="mega-category">
+                            <h4>Clothing</h4>
+                            <a href="#">T-Shirts</a>
+                            <a href="#">Hoodies</a>
+                            <a href="#">Jackets</a>
+                            <a href="#">Pants</a>
+                        </div>
+                        <div class="mega-category">
+                            <h4>Accessories</h4>
+                            <a href="#">Caps</a>
+                            <a href="#">Bags</a>
+                            <a href="#">Jewelry</a>
+                            <a href="#">Watches</a>
+                        </div>
+                        <div class="mega-category">
+                            <h4>Collections</h4>
+                            <a href="#">Limited Edition</a>
+                            <a href="#">Summer 2025</a>
+                            <a href="#">Streetwear</a>
+                            <a href="#">Premium</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">COLLECTIONS</a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">ABOUT</a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link">CONTACT</a>
+            </div>
+        </nav>
+
+        <div class="header-actions">
+            <!-- Currency Selector -->
+            <div class="currency-selector" id="currencySelector">
+                <button class="currency-option active" data-currency="USD">USD</button>
+                <button class="currency-option" data-currency="EUR">EUR</button>
+                <button class="currency-option" data-currency="GBP">GBP</button>
+                <button class="currency-option" data-currency="INR">INR</button>
+                <button class="currency-option" data-currency="JPY">JPY</button>
+            </div>
+
+            <!-- Search -->
+            <button class="action-btn" onclick="toggleSearch()">
+                <i class="fas fa-search"></i>
+            </button>
+
+            <!-- Wishlist -->
+            <button class="action-btn" onclick="toggleWishlist()">
+                <i class="far fa-heart"></i>
+                <span class="badge" id="wishlistCount">0</span>
+            </button>
+
+            <!-- Cart -->
+            <button class="action-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge" id="cartCount">0</span>
+            </button>
+
+            <!-- User -->
+            <button class="action-btn" onclick="toggleUserMenu()">
+                <i class="far fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-crown" style="color: var(--primary);"></i>
+                    <span>PREMIUM STREETWEAR</span>
+                </div>
+                <h1>
+                    DEFINE YOUR
+                    <span>STYLE</span>
+                </h1>
+                <p>Discover the latest collection of premium streetwear. Limited drops, exclusive designs, and unparalleled quality.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Unique Designs</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="scrollToProducts()">
+                        <i class="fas fa-shopping-bag"></i>
+                        SHOP NOW
+                    </button>
+                    <button class="btn btn-outline" onclick="playVideo()">
+                        <i class="fas fa-play"></i>
+                        WATCH LOOKBOOK
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" alt="Hero Image">
+                
+                <div class="floating-card floating-card-1">
+                    <i class="fas fa-star" style="color: var(--accent);"></i>
+                    <span>New Arrivals</span>
+                </div>
+                
+                <div class="floating-card floating-card-2">
+                    <i class="fas fa-tag" style="color: var(--primary);"></i>
+                    <span>50% Off</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories">
+            <div class="section-header">
+                <h2 class="section-title">SHOP BY <span>CATEGORY</span></h2>
+                <div class="section-controls">
+                    <button class="control-btn"><i class="fas fa-arrow-left"></i></button>
+                    <button class="control-btn"><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=400" alt="T-Shirts">
+                    <div class="category-overlay">
+                        <h3>T-Shirts</h3>
+                        <p>24 Designs</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=400" alt="Hoodies">
+                    <div class="category-overlay">
+                        <h3>Hoodies</h3>
+                        <p>18 Designs</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=400" alt="Jackets">
+                    <div class="category-overlay">
+                        <h3>Jackets</h3>
+                        <p>12 Designs</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?w=400" alt="Accessories">
+                    <div class="category-overlay">
+                        <h3>Accessories</h3>
+                        <p>30+ Items</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products" id="products">
+            <div class="section-header">
+                <h2 class="section-title">FEATURED <span>PRODUCTS</span></h2>
+                <div class="section-controls">
+                    <button class="control-btn"><i class="fas fa-arrow-left"></i></button>
+                    <button class="control-btn"><i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Brands Section -->
+        <section class="brands">
+            <div class="section-header">
+                <h2 class="section-title">PREMIUM <span>BRANDS</span></h2>
+            </div>
+
+            <div class="brand-grid">
+                <div class="brand-card"><i class="fab fa-nike"></i></div>
+                <div class="brand-card"><i class="fab fa-adidas"></i></div>
+                <div class="brand-card"><i class="fab fa-puma"></i></div>
+                <div class="brand-card"><i class="fab fa-converse"></i></div>
+                <div class="brand-card"><i class="fab fa-vans"></i></div>
+                <div class="brand-card"><i class="fab fa-new-balance"></i></div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section class="admin-dashboard">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>ADMIN <span>CONTRACT</span></h2>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-value" id="totalSales">$245,678</div>
+                        <div class="stat-label">Total Sales</div>
+                        <div class="stat-change">+23.5%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-box"></i></div>
+                        <div class="stat-value" id="totalOrders">1,342</div>
+                        <div class="stat-label">Total Orders</div>
+                        <div class="stat-change">+12.3%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-value" id="totalCustomers">5,234</div>
+                        <div class="stat-label">Customers</div>
+                        <div class="stat-change">+18.7%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-tshirt"></i></div>
+                        <div class="stat-value" id="totalProducts">128</div>
+                        <div class="stat-label">Products</div>
+                        <div class="stat-change">+5.2%</div>
+                    </div>
+                </div>
+
+                <div class="contract-section">
+                    <h4 style="margin-bottom: 1rem; color: var(--primary);">
+                        <i class="fas fa-link"></i> SMART CONTRACT DETAILS
+                    </h4>
+                    <div class="contract-address">
+                        <i class="fas fa-code-branch" style="color: var(--primary);"></i>
+                        <code>0x7d4f3b2a1c9e8f5a6b3d2c1e5f8a7b4d2c9e1f3a</code>
+                        <button onclick="copyAddress()" style="background: none; border: none; color: var(--primary); cursor: pointer;">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="contract-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Network</div>
+                            <div class="detail-value">Ethereum</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Royalty</div>
+                            <div class="detail-value">5%</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Supply</div>
+                            <div class="detail-value">1000</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Floor Price</div>
+                            <div class="detail-value">0.5 ETH</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Holders</div>
+                            <div class="detail-value">342</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Volume</div>
+                            <div class="detail-value">125 ETH</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="admin-btn" onclick="accessAdmin()">
+                    <i class="fas fa-lock"></i>
+                    ACCESS ADMIN DASHBOARD
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ABHI <span>STORE</span></h3>
+                <p>Premium streetwear for the modern generation. Quality, style, and attitude in every piece.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Bestsellers</a></li>
+                    <li><a href="#">Limited Edition</a></li>
+                    <li><a href="#">Sale</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Subscribe for exclusive offers</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your email">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 ABHI STORE. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--primary);"></i> for streetwear culture</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fab fa-bitcoin"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> YOUR CART</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded dynamically -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-lock"></i>
+                CHECKOUT NOW
+            </button>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919258732880" target="_blank" class="whatsapp-btn" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Chat Bot -->
+    <button class="chat-toggle" onclick="toggleChat()" id="chatToggleBtn">
+        <i class="fas fa-robot"></i>
+        Chat with Abhi
+    </button>
+
+    <div class="chat-bot" id="chatBot">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <i class="fas fa-robot"></i>
+                <div>
+                    <h4>Abhi - Support Bot</h4>
+                    <p>Online • Instant reply</p>
+                </div>
+            </div>
+            <button class="chat-close" onclick="toggleChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                👋 Hey! I'm Abhi, your virtual assistant. How can I help you today?
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Type your message..." onkeypress="if(event.key === 'Enter') sendMessage()">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeQuickView()"></div>
+    <div class="quick-view-modal" id="quickViewModal">
+        <button class="close-modal" onclick="closeQuickView()">×</button>
+        <div class="quick-view-content" id="quickViewContent">
+            <!-- Quick view content will be loaded dynamically -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
